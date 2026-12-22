@@ -2,7 +2,7 @@
 
 import { EntityForm } from "@/components/school/EntityForm";
 import { TextField } from "@/components/ui/TextField";
-import { createProfessor, updateProfessor } from "@/server/controllers/professor-controller";
+import { createProfessor, updateProfessor } from "@/server/actions/professor-actions";
 import type { Professor } from "@/server/models/professor-model";
 
 type ProfessorFormProps = {
@@ -12,7 +12,7 @@ type ProfessorFormProps = {
 export function ProfessorForm({ professor }: ProfessorFormProps) {
   return (
     <EntityForm
-      view="professors"
+      basePath="/professors"
       isEditing={Boolean(professor)}
       action={professor ? updateProfessor.bind(null, professor.id) : createProfessor}
       initialValues={{

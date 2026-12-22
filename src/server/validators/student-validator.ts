@@ -1,8 +1,8 @@
 import type { FormErrors } from "@/lib/form-state";
-import type { StudentDto } from "@/server/dto/student-dto";
+import type { StudentInput } from "@/server/models/student-model";
 
 /** Vraća greške po poljima, ili null ako je sve u redu. */
-export function validateStudent(student: StudentDto): FormErrors | null {
+export function validateStudent(student: StudentInput): FormErrors | null {
   const errors: FormErrors = {};
 
   if (student.firstName.length < 2 || student.firstName.length > 50) {

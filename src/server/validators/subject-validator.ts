@@ -1,8 +1,8 @@
 import type { FormErrors } from "@/lib/form-state";
-import type { SubjectDto } from "@/server/dto/subject-dto";
+import type { SubjectInput } from "@/server/models/subject-model";
 
 /** Vraća greške po poljima, ili null ako je sve u redu. */
-export function validateSubject(subject: SubjectDto): FormErrors | null {
+export function validateSubject(subject: SubjectInput): FormErrors | null {
   const errors: FormErrors = {};
 
   if (subject.name.length < 2 || subject.name.length > 100) {

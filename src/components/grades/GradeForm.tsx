@@ -3,7 +3,7 @@
 import { EntityForm } from "@/components/school/EntityForm";
 import { SelectField, type SelectOption } from "@/components/ui/SelectField";
 import { TextField } from "@/components/ui/TextField";
-import { createGrade, updateGrade } from "@/server/controllers/grade-controller";
+import { createGrade, updateGrade } from "@/server/actions/grade-actions";
 import type { Grade } from "@/server/models/grade-model";
 
 type GradeFormProps = {
@@ -15,7 +15,7 @@ type GradeFormProps = {
 export function GradeForm({ grade, studentOptions, subjectOptions }: GradeFormProps) {
   return (
     <EntityForm
-      view="grades"
+      basePath="/grades"
       isEditing={Boolean(grade)}
       action={grade ? updateGrade.bind(null, grade.id) : createGrade}
       initialValues={{

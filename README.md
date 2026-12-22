@@ -20,17 +20,16 @@ npm run dev
 
 Postojeću migraciju ne menjaj kad je jednom izvršena, nego dodaj novu, npr. `0002_...sql`.
 
-## Slojevi
+## Struktura
 
 | Folder | Posao |
 |---|---|
 | `migrations/` | struktura baze |
 | `src/server/database/` | konekcija |
+| `src/server/actions/` | server akcije: provera podataka i poziv data sloja |
+| `src/server/data/` | Data Access Layer: sav SQL, čitanje i pisanje |
 | `src/server/models/` | tipovi podataka |
-| `src/server/repositories/` | sav SQL |
-| `src/server/dto/` | podaci koji od forme putuju do baze |
 | `src/server/validators/` | provera podataka |
-| `src/server/services/` | poslovna pravila |
-| `src/server/controllers/` | server akcije koje pozivaju forme |
-| `src/components/`, `src/app/` | prikaz |
+| `src/app/` | stranice i rute |
+| `src/components/` | komponente |
 | `src/lib/` | sitnice koje dele server i browser |

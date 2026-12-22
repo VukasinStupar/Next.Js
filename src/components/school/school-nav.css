@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  border-bottom: 1px solid var(--border);
+  min-height: 2.75rem;
 }
 
 .school-nav__link {

@@ -1,9 +1,9 @@
-// Tipovi koje dele forme (browser) i kontroleri (server).
+// Tipovi koje dele forme (browser) i akcije (server).
 export type FormValues = Record<string, string | number>;
 /** Ključ je ime polja, a `form` je greška koja važi za celu formu. */
 export type FormErrors = Record<string, string>;
 
-/** Stanje koje kontroler vraća formi (useActionState). */
+/** Stanje koje akcija vraća formi (useActionState). */
 export type FormState = {
   values: FormValues;
   errors: FormErrors;

@@ -3,7 +3,7 @@
 import { EntityForm } from "@/components/school/EntityForm";
 import { SelectField, type SelectOption } from "@/components/ui/SelectField";
 import { TextField } from "@/components/ui/TextField";
-import { createSubject, updateSubject } from "@/server/controllers/subject-controller";
+import { createSubject, updateSubject } from "@/server/actions/subject-actions";
 import type { Subject } from "@/server/models/subject-model";
 
 type SubjectFormProps = {
@@ -14,7 +14,7 @@ type SubjectFormProps = {
 export function SubjectForm({ subject, professorOptions }: SubjectFormProps) {
   return (
     <EntityForm
-      view="subjects"
+      basePath="/subjects"
       isEditing={Boolean(subject)}
       action={subject ? updateSubject.bind(null, subject.id) : createSubject}
       initialValues={{

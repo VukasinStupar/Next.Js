@@ -1,7 +1,6 @@
 import { InfoMessage } from "@/components/ui/InfoMessage";
 import { LinkButton } from "@/components/ui/LinkButton";
 import type { DeleteState } from "@/lib/form-state";
-import { viewHref, type SchoolView } from "@/lib/school-views";
 import { DeleteForm } from "./DeleteForm";
 import "./entity-table.css";
 
@@ -13,14 +12,15 @@ export type TableRow = {
 };
 
 type EntityTableProps = {
-  view: SchoolView;
+  /** Adresa spiska, npr. /students. */
+  basePath: `/${string}`;
   columns: string[];
   rows: TableRow[];
   deleteAction: (id: number) => Promise<DeleteState>;
 };
 
 /** Server komponenta: tabela sa dugmadima Izmeni i Obriši u svakom redu. */
-export function EntityTable({ view, columns, rows, deleteAction }: EntityTableProps) {
+export function EntityTable({ basePath, columns, rows, deleteAction }: EntityTableProps) {
   if (rows.length === 0) return <InfoMessage>Još nema unosa.</InfoMessage>;
 
   return (
@@ -44,7 +44,7 @@ export function EntityTable({ view, columns, rows, deleteAction }: EntityTablePr
               ))}
               <td>
                 <div className="entity-table__actions">
-                  <LinkButton href={viewHref(view, row.id)}>Izmeni</LinkButton>
+                  <LinkButton href={`${basePath}/${row.id}/edit`}>Izmeni</LinkButton>
                   <DeleteForm name={row.name} action={deleteAction.bind(null, row.id)} />
                 </div>
               </td>

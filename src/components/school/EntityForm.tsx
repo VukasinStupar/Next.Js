@@ -1,15 +1,16 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useActionState, type ReactNode } from "react";
 import { InfoMessage } from "@/components/ui/InfoMessage";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import type { FormAction, FormState } from "@/lib/form-state";
-import { viewHref, type SchoolView } from "@/lib/school-views";
 import "./entity-form.css";
 
 type EntityFormProps = {
-  view: SchoolView;
+  /** Adresa spiska, npr. /students. */
+  basePath: `/${string}`;
   isEditing: boolean;
   action: FormAction;
   initialValues: FormState["values"];
@@ -18,8 +19,15 @@ type EntityFormProps = {
 };
 
 /** Zajednički deo sve četiri forme: stanje, dugmad i poruka. */
-export function EntityForm({
-  view,
+export function EntityForm(props: EntityFormProps) {
+  // Next posle navigacije čuva staru stranicu sakrivenu, zajedno sa formom.
+  // Novi key pri svakom novom otvaranju daje svežu formu, bez starih poruka.
+  const { bfcacheId } = useRouter();
+  return <EntityFormFields key={bfcacheId} {...props} />;
+}
+
+function EntityFormFields({
+  basePath,
   isEditing,
   action,
   initialValues,
@@ -35,7 +43,7 @@ export function EntityForm({
       {children(state)}
       <div className="entity-form__actions">
         <SubmitButton>{isEditing ? "Sačuvaj izmene" : "Dodaj"}</SubmitButton>
-        {isEditing && <LinkButton href={viewHref(view)}>Otkaži</LinkButton>}
+        {isEditing && <LinkButton href={basePath}>Otkaži</LinkButton>}
       </div>
       {state.errors.form && <InfoMessage>{state.errors.form}</InfoMessage>}
       {state.message && <InfoMessage>{state.message}</InfoMessage>}

@@ -1,8 +1,8 @@
 import type { FormErrors } from "@/lib/form-state";
-import type { GradeDto } from "@/server/dto/grade-dto";
+import type { GradeInput } from "@/server/models/grade-model";
 
 /** Vraća greške po poljima, ili null ako je sve u redu. */
-export function validateGrade(grade: GradeDto): FormErrors | null {
+export function validateGrade(grade: GradeInput): FormErrors | null {
   const errors: FormErrors = {};
 
   if (!Number.isInteger(grade.studentId) || grade.studentId <= 0) {
