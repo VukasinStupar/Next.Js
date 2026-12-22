@@ -1,0 +1,27 @@
+.entity-table__scroll {
+  overflow-x: auto;
+}
+
+.entity-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.entity-table th,
+.entity-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.entity-table th {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.entity-table__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}

@@ -1,0 +1,22 @@
+.school-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.school-nav__link {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.school-nav__link:hover {
+  color: var(--foreground);
+}
+
+.school-nav__link[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}

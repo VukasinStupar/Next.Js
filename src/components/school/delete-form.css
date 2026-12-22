@@ -1,0 +1,6 @@
+.delete-form__error {
+  max-width: 220px;
+  margin-top: 0.4rem;
+  color: var(--danger);
+  font-size: 0.85rem;
+}

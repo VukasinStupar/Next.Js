@@ -1,0 +1,10 @@
+.entity-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.entity-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
